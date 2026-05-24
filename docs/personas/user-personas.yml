@@ -1,0 +1,61 @@
+personas:
+  - id: customer
+    name: Ana Cliente
+    profile: Customer
+    goals:
+      - Open support tickets quickly
+      - Track ticket status without calling support
+      - Receive clear updates by email
+    pains:
+      - Does not know who is handling the issue
+      - Needs proof of SLA compliance
+    permissions:
+      - create_ticket
+      - comment_own_ticket
+      - view_own_ticket
+
+  - id: support_agent
+    name: Bruno Agente
+    profile: Support Agent
+    goals:
+      - See assigned tickets by priority
+      - Add internal and public comments
+      - Close tickets with complete history
+    pains:
+      - Too many manual handoffs
+      - Duplicate customer context
+    permissions:
+      - view_assigned_tickets
+      - update_ticket_status
+      - add_internal_comment
+
+  - id: operations_manager
+    name: Carla Gestora
+    profile: Operations Manager
+    goals:
+      - Monitor SLA risk
+      - Reassign overloaded agents
+      - Export daily reports
+    pains:
+      - Late visibility into blocked tickets
+      - Hard to compare team workload
+    permissions:
+      - view_all_tickets
+      - reassign_ticket
+      - export_sla_report
+
+  - id: administrator
+    name: Diego Admin
+    profile: Administrator
+    goals:
+      - Manage users and teams
+      - Configure notification channels
+      - Audit sensitive operations
+    pains:
+      - Needs traceability for configuration changes
+      - Wants minimum manual setup
+    permissions:
+      - manage_users
+      - manage_integrations
+      - view_audit_log
+

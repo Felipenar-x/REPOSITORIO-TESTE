@@ -1,0 +1,96 @@
+application: Support Desk Lite
+environment: test
+
+aws:
+  region: us-east-1
+  resources:
+    - id: route53
+      type: Route53 Hosted Zone
+      connects_to: cloudfront
+    - id: cloudfront
+      type: CloudFront Distribution
+      connects_to: s3_web
+    - id: s3_web
+      type: S3 Bucket
+      purpose: Static web portal
+    - id: alb
+      type: Application Load Balancer
+      connects_to: ecs_api
+    - id: ecs_api
+      type: ECS Fargate Service
+      purpose: API Gateway and Ticket Service
+      connects_to:
+        - rds_postgres
+        - elasticache_redis
+        - sns_notifications
+    - id: ecs_worker
+      type: ECS Fargate Service
+      purpose: Notification Worker
+      connects_to:
+        - elasticache_redis
+        - ses
+    - id: rds_postgres
+      type: RDS PostgreSQL
+    - id: elasticache_redis
+      type: ElastiCache Redis
+    - id: sns_notifications
+      type: SNS Topic
+    - id: ses
+      type: Simple Email Service
+
+azure:
+  region: eastus
+  resources:
+    - id: frontdoor
+      type: Azure Front Door
+      connects_to: storage_static_site
+    - id: storage_static_site
+      type: Storage Account Static Website
+    - id: container_apps_api
+      type: Azure Container Apps
+      connects_to:
+        - azure_postgres
+        - azure_cache_redis
+        - service_bus
+    - id: container_apps_worker
+      type: Azure Container Apps Job
+      connects_to:
+        - service_bus
+        - communication_services
+    - id: azure_postgres
+      type: Azure Database for PostgreSQL
+    - id: azure_cache_redis
+      type: Azure Cache for Redis
+    - id: service_bus
+      type: Service Bus Queue
+    - id: communication_services
+      type: Azure Communication Services
+
+gcp:
+  region: us-central1
+  resources:
+    - id: cloud_cdn
+      type: Cloud CDN
+      connects_to: cloud_storage_web
+    - id: cloud_storage_web
+      type: Cloud Storage Bucket
+    - id: cloud_run_api
+      type: Cloud Run Service
+      connects_to:
+        - cloud_sql_postgres
+        - memorystore_redis
+        - pubsub_notifications
+    - id: cloud_run_worker
+      type: Cloud Run Job
+      connects_to:
+        - pubsub_notifications
+        - email_api
+    - id: cloud_sql_postgres
+      type: Cloud SQL PostgreSQL
+    - id: memorystore_redis
+      type: Memorystore Redis
+    - id: pubsub_notifications
+      type: Pub/Sub Topic
+    - id: email_api
+      type: External Email API
+

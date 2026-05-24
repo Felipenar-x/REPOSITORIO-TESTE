@@ -1,0 +1,67 @@
+system:
+  name: Support Desk Lite
+  description: Small help desk system for tickets, comments and SLA tracking.
+  actors:
+    - Customer
+    - Support Agent
+    - Operations Manager
+    - Administrator
+  components:
+    - id: web_portal
+      name: Web Portal
+      type: frontend
+      responsibilities:
+        - Create tickets
+        - Show ticket timeline
+        - Show SLA dashboard
+      depends_on:
+        - api_gateway
+    - id: api_gateway
+      name: API Gateway
+      type: backend
+      responsibilities:
+        - Authenticate requests
+        - Route commands
+      depends_on:
+        - ticket_service
+    - id: ticket_service
+      name: Ticket Service
+      type: service
+      responsibilities:
+        - Manage ticket lifecycle
+        - Assign support agents
+        - Publish notification jobs
+      depends_on:
+        - postgres
+        - redis
+        - notification_worker
+    - id: notification_worker
+      name: Notification Worker
+      type: worker
+      responsibilities:
+        - Consume notification jobs
+        - Send email messages
+      depends_on:
+        - redis
+        - email_provider
+    - id: reporting_job
+      name: Reporting Job
+      type: batch
+      responsibilities:
+        - Generate SLA reports
+      depends_on:
+        - postgres
+        - object_storage
+    - id: postgres
+      name: PostgreSQL
+      type: database
+    - id: redis
+      name: Redis
+      type: cache_queue
+    - id: object_storage
+      name: Object Storage
+      type: storage
+    - id: email_provider
+      name: Email Provider
+      type: external
+
